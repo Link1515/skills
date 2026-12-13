@@ -5,5 +5,5 @@
 - Only run the smallest relevant verification step needed.
 - Prefer tests, lint, or typecheck over full builds when validating changes.
 - Before running any expensive command, explain why it is needed.
-- When executing commands, use Windows-native tools and a Windows shell (e.g., invoke the project's .cmd scripts via cmd.exe /C). Do not use Linux versions of Node.js or npm, or Linux-based node_modules/.bin executables.
-- If the WSL sandbox blocks Windows processes, re-execute the Windows commands by following the appropriate permission approval process. Do not conclude that a command cannot be executed simply because it fails in the Linux environment.
+- Prefer WSL-native commands for all operations, including file reading, searching, editing, and command execution. Only fall back to Windows-native tools and a Windows shell (e.g., cmd.exe /C) if the corresponding WSL command fails.
+- If the WSL sandbox blocks Windows processes during fallback, re-execute the Windows commands by following the appropriate permission approval process.
